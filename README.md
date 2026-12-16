@@ -1,173 +1,157 @@
-# Built-in Functions -Binary Conversion Using Built-in Functions in Python
+# List Operations in Python: Sum of List Items
 
 ## 🎯 Aim
-To write a Python program to convert the number **16** into its **binary representation** using built-in Python functions.
+To write a Python program that calculates the **sum of all elements** in a list.
 
 ## 🧠 Algorithm
-1. Assign the value `16` to a variable `a`.
-2. Use the built-in `bin()` function to convert the number to binary.
+1. Define a list of numbers.
+2. Use Python’s built-in `sum()` function to calculate the total.
 3. Print the result.
 
 ## 🧾 Program
 ```
-a = 16
-binary_representation = bin(a)
-print(binary_representation)
-
+numbers = [10, 20, 30, 40, 50]
+total = sum(numbers)
+print("Sum of the list items is:", total)
 ```
 
 ## Output
-<img width="1920" height="1080" alt="Screenshot 2025-10-19 151510" src="https://github.com/user-attachments/assets/6a6a0c2a-1010-4b46-a9c5-9322a54d293b" />
-
+<img width="1920" height="1080" alt="Screenshot 2025-10-19 160308" src="https://github.com/user-attachments/assets/0bf20f91-566a-40e0-ba5f-5effde590f42" />
 
 ## Result
-Thus to write a  Python program to convert the number **16** into its **binary representation** using built-in Python functions has been executed sucessfully.
+Thus To write a Python program that calculates the **sum of all elements** in a list has been executed sucessfully.
 
-
-# Functions in Python: Modulo Calculator
+# Regex in Python: Filter Words Without the Letter 'e'
 
 ## 🎯 Aim
-To write a Python program that defines a function which accepts two values and returns their **modulo** using the `%` operator.
+To write a Python program that filters out and returns all elements from a list **that do not contain the letter `'e'`**, using **regular expressions (regex)**.
 
 ## 🧠 Algorithm
-1. Define a function called `result` that takes two arguments `a` and `b`.
-2. Inside the function, compute the modulo using `a % b`.
-3. Print the result of the modulo operation.
-4. Get two integer inputs from the user.
-5. Call the `result` function with the user-provided values.
+1. Import the `re` module.
+2. Initialize an empty list `l1` to store results.
+3. Define a list of words:  
+   `items = ['goal', 'new', 'user', 'sit', 'eat', 'dinner']`
+4. Iterate through each word in the list:
+   - Use `re.search(r"e", i)` to check if the word contains `'e'`.
+   - If **not**, append the word to `l1`.
+5. Print the final filtered list.
 
 ## 🧾 Program
 ```
-def result(a, b):
-    print(a % b)
+import re
 
-a = int(input("Enter the first number: "))
-b = int(input("Enter the second number: "))
-result(a, b)
+items = ['goal', 'new', 'user', 'sit', 'eat', 'dinner']
+l1 = []
+
+for i in items:
+    if not re.search(r'e', i):
+        l1.append(i)
+
+print("Filtered words without 'e':", l1)
 ```
-
-
 ## Output
-  <img width="1920" height="1080" alt="Screenshot 2025-10-19 151849" src="https://github.com/user-attachments/assets/0a171d12-67a5-4d62-8a46-73ec8ed432fb" />
+<img width="1920" height="1080" alt="Screenshot 2025-10-19 160551" src="https://github.com/user-attachments/assets/d6355b5f-5111-4f18-979a-2b58ef5c5ed5" />
 
 ## Result
 
-Thus To write a Python program that defines a function which accepts two values and returns their **modulo** using the `%` operator has been executed sucessfully.
+Thus To write a Python program that filters out and returns all elements from a list **that do not contain the letter `'e'`**, using **regular expressions (regex)** has been executed sucessfully.
 
-# Lambda Function in Python: Addition of Two Numbers
+
+# 🧹 Strings-Remove Nth Index Character from a String
 
 ## 🎯 Aim
-To write a Python program that defines a **lambda function** which takes two arguments `a` and `b`, and returns their sum.
+To write a Python program that accepts a string and removes the character at a specified index.
 
 ## 🧠 Algorithm
-1. Get two integer inputs from the user.
-2. Use a **lambda function** to define a function `f` that returns `a + b`.
-3. Call the function with the user inputs and print the result.
+1. Define a function named `remove` that takes the input string as an argument.
+2. Read the index `n` from the user input.
+3. Initialize an empty string `a` to store the new string.
+4. Iterate over each index of the string using a `for` loop.
+5. Check if the current index `i` is not equal to `n`.
+6. If `i != n`, append the character at index `i` to string `a`.
+7. After the loop, return the modified string `a`.
+8. Print the final result.
+
+## 💻 Program
+```
+def remove(string):
+    n = int(input("Enter the index to remove: "))
+    a = ""
+    for i in range(len(string)):
+        if i != n:
+            a += string[i]
+    return a
+
+input_string = input("Enter a string: ")
+result = remove(input_string)
+print("String after removal:", result)
+```
+
+## Output
+<img width="1920" height="1080" alt="Screenshot 2025-10-19 161011" src="https://github.com/user-attachments/assets/fc1382e2-3dc9-46ae-b344-4bb764b4d0b9" />
+
+## Result
+
+Thus To write a Python program that accepts a string and removes the character at a specified index has been executed sucessfully
+
+# Strings-Palindrome Check in Python (Without Built-in Functions)
+
+## 🎯 Aim
+To write a Python program to check whether the string `"google"` is a **palindrome** or not, without using built-in palindrome checking functions.
+
+## 🧠 Algorithm
+1. Assign the string `"google"` to a variable.
+2. Reverse the string manually using slicing (`[::-1]`).
+3. Compare the original string with the reversed string.
+   - If they are equal, print that the string is a palindrome.
+   - Otherwise, print that it is not a palindrome.
+4. Execute the program.
 
 ## 🧾 Program
 ```
-a = int(input("Enter the first number: "))
-b = int(input("Enter the second number: "))
+string = "google"
+reversed_string = string[::-1]
 
-f = lambda a, b: a + b
-result = f(a, b)
-
-print("Sum:", result)
-```
-
-## Output
-<img width="1920" height="1080" alt="Screenshot 2025-10-19 153537" src="https://github.com/user-attachments/assets/473cd5c7-5f3e-489f-844c-a6b2d1bdee26" />
-
-## Result
-Thus To write a Python program that defines a **lambda function** which takes two arguments `a` and `b`, and returns their sum has been executed sucessfully.
-
-
-# 🔺 Looping(Patterns)-Pascal's Triangle Generator in Python
-
-This project demonstrates a simple Python program to generate **Pascal’s Triangle**, where the number of rows is provided by the user.
-
----
-
-## 🎯 Aim
-
-To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user.
-
----
-
-## 🧠 Algorithm
-
-1. Start the program.
-2. Input the number of rows from the user.
-3. Loop from 0 to the number of rows.
-4. For each row:
-   - Print appropriate spaces to shape the triangle.
-   - Compute values using the formula:  
-     \[
-     C(n, k) = \frac{n!}{k!(n-k)!}
-     \]
-5. Print all rows of Pascal’s Triangle.
-6. End the program.
-
----
-
-## 🧪 Program
-```
-import math
-
-rows = int(input("Enter the number of rows: "))
-
-for n in range(rows):
-    # Print leading spaces to shape the triangle
-    print(' ' * (rows - n), end='')
-    for k in range(n + 1):
-        # Compute the binomial coefficient using factorials
-        val = math.factorial(n) // (math.factorial(k) * math.factorial(n - k))
-        print(val, end=' ')
-    print()
-```
-
-## Output
-<img width="1920" height="1080" alt="Screenshot 2025-10-19 154958" src="https://github.com/user-attachments/assets/12857d80-8d29-44ef-bdaa-15a559562391" />
-
-## Result
-Thus To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user has been executed sucessfully.
-
-
-## Loops in Python: Palindrome Number Checker
-
-## 🎯 Aim
-To write a Python program that checks whether a given number is a **palindrome** using loops.
-
-## 🧠 Algorithm
-1. Get input from the user and assign it to a variable `num`.
-2. Assign the value of `num` to a temporary variable `temp`.
-3. Initialize a variable `rev` to 0 (used to store the reversed number).
-4. Use a `while` loop to reverse the digits:
-   - While `temp > 0`:
-     - `rev = (10 * rev) + temp % 10`
-     - `temp = temp // 10`
-5. After the loop, compare `rev` with `num`:
-   - If equal, print that the number is a palindrome.
-   - Else, print that it is not a palindrome.
-
-## 🧾 Program
-```
-num = int(input("Enter a number: "))
-temp = num
-rev = 0
-
-while temp > 0:
-    rev = (10 * rev) + (temp % 10)
-    temp = temp // 10
-
-if rev == num:
-    print(f"{num} is a palindrome.")
+if string == reversed_string:
+    print(f'"{string}" is a palindrome.')
 else:
-    print(f"{num} is not a palindrome.")
+    print(f'"{string}" is not a palindrome.')
 ```
+Add code here
+
 ## Output
-<img width="1920" height="1080" alt="Screenshot 2025-10-19 155418" src="https://github.com/user-attachments/assets/f31c3682-6d33-445c-b294-8b9d98e906b6" />
-<img width="1920" height="1080" alt="Screenshot 2025-10-19 155431" src="https://github.com/user-attachments/assets/d07e34ac-2ba5-4fd0-9f25-8fe067bd4a75" />
+<img width="1920" height="1080" alt="Screenshot 2025-10-19 161223" src="https://github.com/user-attachments/assets/d9d7241d-08f0-4a9c-9606-fbee03007374" />
 
 ## Result
-Thus To write a Python program that checks whether a given number is a **palindrome** using loops has been executed sucessfully.
+Thus To write a Python program to check whether the string `"google"` is a **palindrome** or not, without using built-in palindrome checking functions has been executed sucessfully.
+
+
+# Tuple in Python: Check Element Existence
+
+## 🎯 Aim
+To write a Python program that checks if the element `'n'` and the element `8` exist within a given tuple.
+
+## 🧠 Algorithm
+1. Define a tuple `x` with some letters and numbers.
+2. Use the `in` operator to check if the string `'n'` exists within the tuple.
+3. Use the `in` operator to check if the integer `8` exists within the tuple.
+4. Print the results.
+
+## 🧾 Program
+```
+x = ('a', 'b', 'n', 4, 8, 9)
+
+# Check if 'n' exists
+exists_n = 'n' in x
+# Check if 8 exists
+exists_8 = 8 in x
+
+print(f"'n' exists in tuple: {exists_n}")
+print(f"8 exists in tuple: {exists_8}")
+```
+
+## Output
+<img width="1920" height="1080" alt="Screenshot 2025-10-19 161501" src="https://github.com/user-attachments/assets/afa6d513-e789-4f94-9e04-9cb010b7510a" />
+
+## Result
+Thus To write a Python program that checks if the element `'n'` and the element `8` exist within a given tuple has been executed sucessfully.
